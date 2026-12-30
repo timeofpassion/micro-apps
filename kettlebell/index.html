@@ -215,17 +215,30 @@ body {
   margin-top: 8px;
   line-height: 1.4;
 }
-.wt-inline-link {
-  background: none;
-  border: none;
-  color: var(--work);
-  font-family: 'Pretendard', sans-serif;
-  font-size: 12.5px;
-  font-weight: 700;
-  text-decoration: underline;
-  cursor: pointer;
-  padding: 4px 0;
-}
+/* 시작과 완주 때만 타이머 아래에 표시한다. */
+#extras[hidden], .in-session #wtCtaRow, .in-session #wtDisclosure { display:none !important; }
+#extras { border-top:1px solid var(--line); margin-top:4px; padding-top:14px; }
+#extras h2 { font-size:15px; margin:0; letter-spacing:-.025em; }
+.gear-row,.share-row { display:flex; gap:8px; align-items:center; }
+.gear-row { flex-wrap:wrap; gap:0 18px; }
+.gear-row a { display:inline-flex; align-items:center; min-height:44px; color:#ffab78;
+  font-size:14px; font-weight:700; text-underline-offset:4px; }
+.gear-row a::after { content:"↗"; padding-left:4px; }
+#extras .notice,.wt-disclosure { margin:5px 0; font-size:12px; color:#b4bece; line-height:1.55; word-break:keep-all; }
+.share-row { margin-top:8px; }
+.share-row button { min-height:44px; border:1px solid #465063; color:var(--text);
+  background:var(--panel-2); border-radius:10px; padding:8px 12px; font:inherit;
+  font-size:14px; font-weight:700; cursor:pointer; }
+#shareRoutine { flex:1; }
+#shareRoutine svg { vertical-align:middle; margin-right:6px; }
+#extras :focus-visible { outline:2px solid var(--rest); outline-offset:2px; }
+#extras button:active { background:#364051; }
+#shareResult { color:#a5eedf; font-size:13px; line-height:1.6; overflow-wrap:anywhere; }
+#shareResult:not(:empty) { margin-top:8px; }
+#shareManual { width:100%; font-size:16px; margin-top:6px; padding:8px; }
+.stats-note { color:#aeb7c4; line-height:1.6; font-size:12px; }
+.stats-note summary { cursor:pointer; padding:10px 0; }
+.stats-note button { background:none; color:inherit; font:inherit; text-decoration:underline; padding:8px 0; border:0; cursor:pointer; }
 .tab-btn:active { transform: scale(0.97); }
 .tab-btn.active {
   background: var(--work);
@@ -1055,6 +1068,10 @@ body {
   line-height: 1.45;
 }
 </style>
+<link rel="canonical" href="https://timeofpassion.github.io/micro-apps/kettlebell/">
+<meta property="og:url" content="https://timeofpassion.github.io/micro-apps/kettlebell/">
+<meta property="og:image" content="https://timeofpassion.github.io/micro-apps/kettlebell/img/row_1.jpg">
+<script defer src="./stats.js"></script>
 </head>
 <body>
 <div class="app">
@@ -1120,7 +1137,6 @@ body {
               <div class="rest-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
             </div>
           </div>
-          <button type="button" class="wt-inline-link" id="restWeightHint">무게가 가볍거나 무거웠나요? 적정 kg 보기 →</button>
           <div class="rest-next">
             <img id="restNextImg" src="img/row_1.jpg" alt="다음 동작">
             <div class="rn-text">
@@ -1170,6 +1186,20 @@ body {
           <button id="resetBtn" class="skip-btn">처음부터 리셋</button>
           <button id="manualStampTopBtn" class="skip-btn">오늘 완료 도장 찍기</button>
         </div>
+        <aside id="extras" aria-labelledby="gearTitle" hidden>
+          <h2 id="gearTitle">운동 준비물</h2>
+          <p class="notice">쿠팡 파트너스 활동의 일환으로, 이 링크를 통해 구매하면 일정액의 수수료를 제공받습니다.</p>
+          <div class="gear-row">
+            <a id="bellLink" rel="sponsored noopener noreferrer" target="_blank"></a>
+            <a id="matLink" rel="sponsored noopener noreferrer" target="_blank">운동 매트</a>
+          </div>
+          <div class="share-row">
+            <button id="shareRoutine" type="button"><svg width="19" height="18" viewBox="0 0 24 22" fill="#fee500" aria-hidden="true"><path d="M12 1C5.8 1 1 4.8 1 9.5c0 3 2 5.6 5.5 7.2l-1.3 4.4 5.2-3.2 1.6.1c6.2 0 11-3.8 11-8.5S18.2 1 12 1Z"/></svg>카카오톡 공유</button>
+            <button id="copyRoutine" type="button">링크 복사</button>
+          </div>
+          <div id="shareResult" role="status"></div>
+          <input id="shareManual" aria-label="직접 복사할 링크" readonly hidden>
+        </aside>
       </div>
 
       <!-- Right Settings & Exercise Order -->
@@ -1373,22 +1403,84 @@ body {
 
 </div>
 
+<details class="stats-note" style="max-width:960px;margin:12px auto">
+  <summary>방문 통계 안내 및 설정</summary>
+  Google 애널리틱스 쿠키로 방문과 유입 경로, 상품 링크 클릭, 공유 버튼 사용을 집계합니다.
+  성별, 운동 경험, 운동 기록은 통계로 보내지 않습니다. 이 기기에서 수집을 끄거나 다시 켤 수 있습니다.
+  <div><button type="button" id="statsToggle">방문 통계 끄기</button></div>
+</details>
 <!-- Real Music Loops -->
 <audio id="audWork" src="audio/workout.mp3" loop preload="auto"></audio>
 <audio id="audRest" src="audio/rest.mp3" loop preload="auto"></audio>
 
 <script>
 (() => {
-  // 나중에 쿠팡파트너스 단축 링크(https://link.coupang.com/a/...)만 여기에 채우면
-  // 계산기 추천 버튼과 공정위 대가성 문구가 자동으로 활성화됩니다.
-  const AFFILIATE_LINKS = {
-    4: 'https://link.coupang.com/a/jTwj0YAPYW',
-    6: 'https://link.coupang.com/a/jTwpILOjbo',
-    8: 'https://link.coupang.com/a/jTwq3NRito',
-    12: 'https://link.coupang.com/a/jTwsS6AE4O',
-    16: 'https://link.coupang.com/a/jTwtXKpmQ8',
-    mat: 'https://link.coupang.com/a/jTwvtK2BLU'
-  };
+  // 무게 탭의 기존 제휴 링크를 시작·완료 화면에서도 함께 사용한다.
+  const products = new Map(Array.from(document.querySelectorAll('[data-wt-link]'), link => {
+    link.rel = 'sponsored noopener noreferrer';
+    return [link.dataset.wtLink, link.href];
+  }));
+  const track = (...args) => window.microStats?.(...args);
+  const extras = document.getElementById('extras');
+  const shareResult = document.getElementById('shareResult');
+  const manual = document.getElementById('shareManual');
+  const appUrl = document.querySelector('[rel="canonical"]').href;
+  let workoutActive = false;
+  let practiceActive = false;
+  function updateExtras() {
+    const busy = workoutActive || practiceActive;
+    document.documentElement.classList.toggle('in-session', busy);
+    extras.hidden = busy;
+    if (busy) {
+      shareResult.textContent = '';
+      manual.hidden = true;
+    } else {
+      extras.dataset.place = finished ? 'after' : 'before';
+      document.getElementById('gearTitle').textContent = finished
+        ? '다음 운동에 필요한 장비가 있나요?' : '준비물이 필요하다면';
+    }
+  }
+  async function copyLink(forChat) {
+    const url = appUrl + (forChat ? '?utm_source=kakao&utm_medium=share' : '?utm_source=copy&utm_medium=share');
+    manual.hidden = true;
+    try {
+      await navigator.clipboard.writeText(url);
+      shareResult.textContent = forChat ? '링크를 복사했어요. 카카오톡 대화방에 붙여넣으세요.' : '링크를 복사했어요.';
+    } catch {
+      manual.value = url;
+      manual.hidden = false;
+      manual.select();
+      shareResult.textContent = '아래 링크를 복사해 대화방에 붙여넣으세요.';
+    }
+  }
+  document.getElementById('copyRoutine').addEventListener('click', () => {
+    track('share_copy');
+    copyLink(false);
+  });
+  document.getElementById('shareRoutine').addEventListener('click', async () => {
+    track('share_open');
+    if (!navigator.share) return copyLink(true);
+    manual.hidden = true;
+    shareResult.textContent = '공유 목록에서 카카오톡을 선택하세요.';
+    try {
+      await navigator.share({ title:'케틀벨 20분 타이머', text:'케틀벨 6동작, 같이 해볼까요?',
+        url:appUrl + '?utm_source=share_sheet&utm_medium=share' });
+      shareResult.textContent = '';
+    } catch (error) {
+      if (error.name === 'AbortError') shareResult.textContent = '';
+      else await copyLink(true);
+    }
+  });
+  function countProduct(event) {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    const link = event.target.closest('a[data-wt-link], #bellLink, #matLink');
+    if (!link || link.closest('[hidden]') || workoutActive || practiceActive) return;
+    const place = extras.contains(link) ? extras.dataset.place : 'weight';
+    const item = link.dataset.wtLink === 'mat' || link.id === 'matLink' ? 'mat' : 'bell';
+    track('coupang_' + place + '_' + item);
+  }
+  document.addEventListener('click', countProduct);
+  document.addEventListener('auxclick', countProduct);
   const EXERCISES = [
     {
       id: 'row',
@@ -1909,6 +2001,8 @@ body {
           segIdx = target;
           segRemain = timeline[segIdx].dur;
           finished = false;
+          workoutActive = true;
+          updateExtras();
           lastBeepSec = -1;
           renderWorkout();
         }
@@ -1999,6 +2093,8 @@ body {
   function finishWorkout() {
     running = false;
     finished = true;
+    workoutActive = false;
+    updateExtras();
     clearInterval(tickTimer); tickTimer = null;
     syncAudio('stop');
     chimeDone();
@@ -2043,6 +2139,8 @@ body {
     }
     getCtx();
     running = true;
+    workoutActive = true;
+    updateExtras();
     const kind = timeline[segIdx].kind;
     if (kind === 'rest' || kind === 'setrest') syncAudio('rest');
     else { syncAudio('work'); if (segRemain === timeline[segIdx].dur) beep(660, 0.09, 0.16); }
@@ -2061,13 +2159,16 @@ body {
   });
   document.getElementById('prevBtn').addEventListener('click', () => {
     if (segIdx > 0) {
-      finished = false; segIdx--; segRemain = timeline[segIdx].dur; lastBeepSec = -1;
+      workoutActive = true;
+      finished = false; updateExtras(); segIdx--; segRemain = timeline[segIdx].dur; lastBeepSec = -1;
       if (running) syncAudio(timeline[segIdx].kind.includes('rest') ? 'rest' : 'work');
       renderWorkout();
     }
   });
   document.getElementById('nextBtn').addEventListener('click', () => {
     if (segIdx + 1 < timeline.length) {
+      workoutActive = true;
+      updateExtras();
       segIdx++; segRemain = timeline[segIdx].dur; lastBeepSec = -1;
       if (running) syncAudio(timeline[segIdx].kind.includes('rest') ? 'rest' : 'work');
       renderWorkout();
@@ -2076,15 +2177,14 @@ body {
   document.getElementById('resetBtn').addEventListener('click', () => {
     pauseWorkout();
     finished = false; segIdx = 0; segRemain = timeline[0].dur; lastBeepSec = -1;
+    workoutActive = false;
+    updateExtras();
     renderWorkout();
   });
   document.getElementById('doneRecordBtn').addEventListener('click', () => {
     document.querySelector('.tab-btn[data-tab="record"]').click();
   });
   document.getElementById('doneWeightBtn').addEventListener('click', () => {
-    document.querySelector('.tab-btn[data-tab="weight"]').click();
-  });
-  document.getElementById('restWeightHint').addEventListener('click', () => {
     document.querySelector('.tab-btn[data-tab="weight"]').click();
   });
   document.getElementById('manualStampTopBtn').addEventListener('click', () => {
@@ -2109,6 +2209,8 @@ body {
       pauseWorkout();
       buildTimeline();
       finished = false; segIdx = 0; segRemain = timeline[0].dur;
+      workoutActive = false;
+      updateExtras();
       renderWorkout();
     });
   });
@@ -2151,6 +2253,8 @@ body {
       pHoldSec = Number(btn.dataset.hold);
       pRunning = false; clearInterval(pTimer); pTimer = null;
       pRemain = pHoldSec;
+      practiceActive = false;
+      updateExtras();
       renderPose();
     });
   });
@@ -2162,6 +2266,8 @@ body {
     }
     getCtx();
     pRunning = true;
+    practiceActive = true;
+    updateExtras();
     beep(660, 0.08, 0.16);
     pTimer = setInterval(() => {
       pRemain -= 1;
@@ -2169,6 +2275,8 @@ body {
       if (pRemain <= 0) {
         pRunning = false; clearInterval(pTimer); pTimer = null;
         pRemain = pHoldSec;
+        practiceActive = false;
+        updateExtras();
         chimeGo();
       }
       renderPose();
@@ -2178,6 +2286,8 @@ body {
   document.getElementById('pResetBtn').addEventListener('click', () => {
     pRunning = false; clearInterval(pTimer); pTimer = null;
     pRemain = pHoldSec;
+    practiceActive = false;
+    updateExtras();
     renderPose();
   });
 
@@ -2336,7 +2446,10 @@ body {
       const k = el.dataset.wtLink;
       el.style.display = (k === 'mat' || String(k) === String(res.start)) ? 'flex' : 'none';
     });
-    document.getElementById('wtDisclosure').style.display = 'block';
+    const bell = document.getElementById('bellLink');
+    bell.href = products.get(String(res.start));
+    bell.textContent = res.start + 'kg 케틀벨';
+    document.getElementById('matLink').href = products.get('mat');
   }
 
   document.querySelectorAll('[data-wt-group] .wt-opt').forEach(btn => {
@@ -2354,6 +2467,7 @@ body {
   buildTimeline();
   segRemain = timeline[0].dur;
   paintStreakBadge();
+  updateExtras();
   renderWorkout();
   renderWeightCalc();
   renderPose();
