@@ -1468,6 +1468,14 @@ body.no-scroll { overflow: hidden; }
   .cb-thumb { width: 50px; height: 50px; }
 }
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E7VF7ND3B3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E7VF7ND3B3');
+</script>
 </head>
 <body>
 <div class="app">
@@ -1851,6 +1859,11 @@ body.no-scroll { overflow: hidden; }
 
 <script>
 (() => {
+  // GA4 event helper (non-blocking)
+  function trackEvent(name, params) {
+    try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+  }
+
   // 나중에 쿠팡파트너스 단축 링크(https://link.coupang.com/a/...)만 여기에 채우면
   // 계산기 추천 버튼과 공정위 대가성 문구가 자동으로 활성화됩니다.
   const AFFILIATE_LINKS = {
@@ -2091,10 +2104,15 @@ body.no-scroll { overflow: hidden; }
     const target = TAB_ALIASES[String(name || '').toLowerCase()] || 'workout';
     const btn = document.querySelector('.tab-btn[data-tab="' + target + '"]');
     if (!btn) return;
+    const prevView = document.querySelector('.view.active');
+    const prevTarget = prevView ? prevView.id.replace('view-', '') : '';
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('view-' + btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'weight' && prevTarget !== 'weight') {
+      trackEvent('open_weight_calc', { source: (opts && opts.source) || 'tab' });
+    }
     if (btn.dataset.tab === 'record') renderCalendar();
     if (opts && opts.scroll) {
       try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
@@ -2102,7 +2120,7 @@ body.no-scroll { overflow: hidden; }
   }
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      activateTab(btn.dataset.tab, { scroll: true });
+      activateTab(btn.dataset.tab, { scroll: true, source: 'tab' });
       closeDrawer();
       closeSheet();
     });
@@ -2115,7 +2133,7 @@ body.no-scroll { overflow: hidden; }
       name = params.get('tab') || '';
       if (!name && window.location.hash) name = decodeURIComponent(window.location.hash.slice(1));
     } catch (e) {}
-    if (name) activateTab(name);
+    if (name) activateTab(name, { source: 'deep_link' });
   }
 
   // Slide-over Menu Drawer (☰) & Coupang Purchase Bottom Sheet
@@ -2165,7 +2183,10 @@ body.no-scroll { overflow: hidden; }
   menuBtn.addEventListener('click', openDrawer);
   drawerCloseBtn.addEventListener('click', closeDrawer);
   drawerBackdrop.addEventListener('click', closeDrawer);
-  shopOpenBtn.addEventListener('click', openSheet);
+  shopOpenBtn.addEventListener('click', () => {
+    trackEvent('open_shop_sheet', {});
+    openSheet();
+  });
   shopCloseBtn.addEventListener('click', closeSheet);
   shopSheetBackdrop.addEventListener('click', closeSheet);
   document.addEventListener('keydown', (e) => {
@@ -2174,6 +2195,32 @@ body.no-scroll { overflow: hidden; }
       else if (navDrawer.classList.contains('open')) closeDrawer();
     }
   });
+
+  // GA4: coupang_click for every Coupang Partners link (sheet / drawer / weight_tab)
+  const COUPANG_ITEM_BY_CODE = {
+    jTwj0YAPYW: '4kg',
+    jTwpILOjbo: '6kg',
+    jTwq3NRito: '8kg',
+    jTwsS6AE4O: '12kg',
+    jTwtXKpmQ8: '16kg',
+    jTwvtK2BLU: 'mat'
+  };
+  document.addEventListener('click', (e) => {
+    const el = e.target && e.target.closest ? e.target.closest('a[href*="link.coupang.com"]') : null;
+    if (!el) return;
+    const href = el.getAttribute('href') || '';
+    let item = el.dataset && el.dataset.wtLink ? String(el.dataset.wtLink) : '';
+    if (item && item !== 'mat') item = item + 'kg';
+    if (!item) {
+      Object.keys(COUPANG_ITEM_BY_CODE).forEach(code => {
+        if (href.indexOf(code) !== -1) item = COUPANG_ITEM_BY_CODE[code];
+      });
+    }
+    let location = 'sheet';
+    if (el.closest('#navDrawer') || el.closest('.drawer')) location = 'drawer';
+    else if (el.closest('#wtCtaRow') || el.closest('.wt-cta-row')) location = 'weight_tab';
+    trackEvent('coupang_click', { item: item || 'unknown', location: location, link_url: href });
+  }, true);
 
   // Top Toggles
   const musicBtn = document.getElementById('musicBtn');
@@ -2588,12 +2635,16 @@ body.no-scroll { overflow: hidden; }
   }
 
   function startWorkout() {
+    const isFreshStart = finished || (segIdx === 0 && segRemain === timeline[0].dur);
     if (finished) {
       segIdx = 0; finished = false;
       segRemain = timeline[0].dur;
     }
     getCtx();
     running = true;
+    if (isFreshStart) {
+      trackEvent('workout_start', { sets: totalSets, work_sec: workSec, rest_sec: restSec, set_rest_sec: setRestSec });
+    }
     const kind = timeline[segIdx].kind;
     if (kind === 'rest' || kind === 'setrest') syncAudio('rest');
     else { syncAudio('work'); if (segRemain === timeline[segIdx].dur) beep(660, 0.09, 0.16); }
@@ -2641,7 +2692,7 @@ body.no-scroll { overflow: hidden; }
   const shopWeightBtn = document.getElementById('shopWeightBtn');
   if (shopWeightBtn) shopWeightBtn.addEventListener('click', () => {
     closeSheet();
-    activateTab('weight', { scroll: true });
+    activateTab('weight', { scroll: true, source: 'sheet_cta' });
   });
   document.getElementById('manualStampTopBtn').addEventListener('click', () => {
     const k = todayKey();
