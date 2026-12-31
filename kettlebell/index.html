@@ -1056,21 +1056,32 @@ body {
 }
 
 /* Landing Shop Card (Coupang Partners) */
-.stage-col {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
 .shop-card {
   background: linear-gradient(180deg, rgba(255,107,44,0.10) 0%, #181c24 45%, #0f1115 100%);
   border: 1px solid rgba(255,107,44,0.45);
   border-radius: var(--radius);
   padding: 14px;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   min-width: 0;
+}
+@media (min-width: 780px) {
+  .shop-card {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "title title disclosure"
+      "chips mat weight";
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 8px;
+    padding: 12px 14px;
+  }
+  .shop-title { grid-area: title; }
+  .shop-disclosure { grid-area: disclosure; text-align: right; }
+  .shop-chips { grid-area: chips; }
+  .shop-mat { grid-area: mat; min-height: 46px; padding: 0 14px; white-space: nowrap; }
+  .shop-weight-btn { grid-area: weight; min-height: 46px; padding: 0 14px; white-space: nowrap; }
 }
 .shop-title {
   margin: 0;
@@ -1185,8 +1196,22 @@ body {
 
   <!-- TAB 1: FULL AUTO WORKOUT -->
   <section id="view-workout" class="view active">
+    <!-- Landing Shop Card: Coupang Partners links visible on first screen -->
+    <section class="shop-card" id="shopCard" aria-labelledby="shopTitle">
+      <h3 class="shop-title" id="shopTitle">🛒 바로 시작 케틀벨 · 매트 <span class="shop-badge">(쿠팡 로켓배송)</span></h3>
+      <div class="shop-chips">
+        <a class="shop-chip" data-shop-link="4" href="https://link.coupang.com/a/jTwj0YAPYW" target="_blank" rel="noopener noreferrer sponsored" aria-label="4kg 케틀벨 쿠팡에서 보기">4kg</a>
+        <a class="shop-chip" data-shop-link="6" href="https://link.coupang.com/a/jTwpILOjbo" target="_blank" rel="noopener noreferrer sponsored" aria-label="6kg 케틀벨 쿠팡에서 보기">6kg</a>
+        <a class="shop-chip" data-shop-link="8" href="https://link.coupang.com/a/jTwq3NRito" target="_blank" rel="noopener noreferrer sponsored" aria-label="8kg 케틀벨 쿠팡에서 보기">8kg</a>
+        <a class="shop-chip" data-shop-link="12" href="https://link.coupang.com/a/jTwsS6AE4O" target="_blank" rel="noopener noreferrer sponsored" aria-label="12kg 케틀벨 쿠팡에서 보기">12kg</a>
+        <a class="shop-chip" data-shop-link="16" href="https://link.coupang.com/a/jTwtXKpmQ8" target="_blank" rel="noopener noreferrer sponsored" aria-label="16kg 케틀벨 쿠팡에서 보기">16kg</a>
+      </div>
+      <a class="shop-mat" data-shop-link="mat" href="https://link.coupang.com/a/jTwvtK2BLU" target="_blank" rel="noopener noreferrer sponsored">🛒 층간소음 트레이닝 매트 보러가기</a>
+      <button type="button" class="shop-weight-btn" id="shopWeightBtn">⚖️ 내 적정 무게 3초 만에 찾기 →</button>
+      <p class="shop-disclosure">이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </section>
+
     <div class="grid-2">
-      <div class="stage-col">
       <div id="stage" class="timer-stage">
         <div id="coachBanner" class="coach-banner">시작이 반이에요! 호흡 챙겨가며 가요</div>
 
@@ -1274,22 +1299,6 @@ body {
           <button id="resetBtn" class="skip-btn">처음부터 리셋</button>
           <button id="manualStampTopBtn" class="skip-btn">오늘 완료 도장 찍기</button>
         </div>
-      </div>
-
-      <!-- Landing Shop Card: Coupang Partners links visible on first screen -->
-      <section class="shop-card" id="shopCard" aria-labelledby="shopTitle">
-        <h3 class="shop-title" id="shopTitle">🛒 바로 시작 케틀벨 · 매트 <span class="shop-badge">(쿠팡 로켓배송)</span></h3>
-        <div class="shop-chips">
-          <a class="shop-chip" data-shop-link="4" href="https://link.coupang.com/a/jTwj0YAPYW" target="_blank" rel="noopener noreferrer sponsored" aria-label="4kg 케틀벨 쿠팡에서 보기">4kg</a>
-          <a class="shop-chip" data-shop-link="6" href="https://link.coupang.com/a/jTwpILOjbo" target="_blank" rel="noopener noreferrer sponsored" aria-label="6kg 케틀벨 쿠팡에서 보기">6kg</a>
-          <a class="shop-chip" data-shop-link="8" href="https://link.coupang.com/a/jTwq3NRito" target="_blank" rel="noopener noreferrer sponsored" aria-label="8kg 케틀벨 쿠팡에서 보기">8kg</a>
-          <a class="shop-chip" data-shop-link="12" href="https://link.coupang.com/a/jTwsS6AE4O" target="_blank" rel="noopener noreferrer sponsored" aria-label="12kg 케틀벨 쿠팡에서 보기">12kg</a>
-          <a class="shop-chip" data-shop-link="16" href="https://link.coupang.com/a/jTwtXKpmQ8" target="_blank" rel="noopener noreferrer sponsored" aria-label="16kg 케틀벨 쿠팡에서 보기">16kg</a>
-        </div>
-        <a class="shop-mat" data-shop-link="mat" href="https://link.coupang.com/a/jTwvtK2BLU" target="_blank" rel="noopener noreferrer sponsored">🛒 층간소음 트레이닝 매트 보러가기</a>
-        <button type="button" class="shop-weight-btn" id="shopWeightBtn">⚖️ 내 적정 무게 3초 만에 찾기 →</button>
-        <p class="shop-disclosure">이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      </section>
       </div>
 
       <!-- Right Settings & Exercise Order -->
