@@ -40,8 +40,9 @@ html, body {
 }
 
 body {
-  padding: 12px 14px calc(36px + env(safe-area-inset-bottom));
+  padding: 12px 14px calc(100px + env(safe-area-inset-bottom));
 }
+body.no-scroll { overflow: hidden; }
 
 .app {
   max-width: 960px;
@@ -58,21 +59,30 @@ body {
   justify-content: space-between;
   gap: 8px;
 }
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
 .brand { min-width: 0; }
 .brand h1 {
   margin: 0;
   font-family: 'Do Hyeon', 'Pretendard', sans-serif;
-  font-size: 24px;
+  font-size: clamp(19px, 5.2vw, 24px);
   letter-spacing: 0.2px;
   line-height: 1.1;
+  white-space: nowrap;
 }
 .brand .sub {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   font-size: 12px;
   color: var(--muted);
   margin-top: 3px;
+  white-space: nowrap;
 }
 .streak-pill {
   display: inline-flex;
@@ -111,30 +121,156 @@ body {
 .icon-btn:active { transform: scale(0.95); }
 .icon-btn.on-music { border-color: var(--work); background: var(--work-soft); color: var(--text); }
 .icon-btn.off { color: var(--muted); opacity: 0.65; }
+.menu-btn {
+  width: 44px;
+  min-width: 44px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+}
 
-/* 4 Tabs */
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
-  background: var(--panel);
+/* Slide-over Menu Drawer (left hamburger) */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+.drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+.drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 70;
+  width: min(84vw, 330px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: calc(16px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));
+  background: #141920;
+  border-right: 1px solid var(--line);
+  box-shadow: 14px 0 44px rgba(0, 0, 0, 0.55);
+  overflow-y: auto;
+  transform: translateX(-104%);
+  visibility: hidden;
+  transition: transform 0.26s cubic-bezier(0.22, 0.9, 0.3, 1), visibility 0s linear 0.26s;
+}
+.drawer.open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.26s cubic-bezier(0.22, 0.9, 0.3, 1), visibility 0s linear 0s;
+}
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.drawer-brand {
+  font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+  font-size: 20px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.drawer-close {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
   border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 4px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 15px;
+  cursor: pointer;
+}
+.drawer-close:active { transform: scale(0.94); }
+.drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 .tab-btn {
-  min-height: 44px;
-  border: none;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
   font-family: 'Pretendard', sans-serif;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 15.5px;
+  font-weight: 800;
   cursor: pointer;
+  text-align: left;
   white-space: nowrap;
-  padding: 0 4px;
 }
+.tab-btn:active { transform: scale(0.98); }
+.tab-btn.active {
+  border-color: var(--work);
+  background: var(--work);
+  color: #101318;
+}
+.drawer-shop {
+  margin-top: 4px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 107, 44, 0.4);
+  background: #181c24;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.drawer-shop-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+.drawer-shop-chips {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+.drawer-shop-chips a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 107, 44, 0.55);
+  background: rgba(255, 107, 44, 0.12);
+  color: var(--text);
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.drawer-shop-mat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 11px;
+  background: linear-gradient(90deg, #ff6b2b 0%, #ff8a4c 100%);
+  color: #101318;
+  font-size: 13.5px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+.drawer-shop p { margin: 0; }
 /* Weight Calculator */
 .wt-group { margin-bottom: 12px; }
 .wt-label { font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
@@ -226,12 +362,6 @@ body {
   cursor: pointer;
   padding: 4px 0;
 }
-.tab-btn:active { transform: scale(0.97); }
-.tab-btn.active {
-  background: var(--work);
-  color: #101318;
-}
-
 .view { display: none; flex-direction: column; gap: 12px; }
 .view.active { display: flex; }
 
@@ -1055,162 +1185,283 @@ body {
   line-height: 1.45;
 }
 
-/* Landing Shop Card (Coupang Partners) */
-.shop-card {
-  background: linear-gradient(180deg, rgba(255,107,44,0.10) 0%, #181c24 45%, #0f1115 100%);
-  border: 1px solid rgba(255,107,44,0.45);
-  border-radius: var(--radius);
-  padding: 14px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+/* ===== Bottom Sticky Coupang Bar (Design B variant) ===== */
+.coupang-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: rgba(14, 17, 22, 0.95);
+  border-top: 1px solid rgba(255, 107, 44, 0.55);
+  box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+}
+.coupang-bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255,107,44,0), #ff6b2b 28%, #ffb088 50%, #ff6b2b 72%, rgba(255,107,44,0));
+  pointer-events: none;
+}
+.cb-main {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 10px;
+}
+.cb-info {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.cb-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
   min-width: 0;
 }
-@media (min-width: 780px) {
-  .shop-card {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-areas:
-      "title title disclosure"
-      "chips mat weight";
-    align-items: center;
-    column-gap: 8px;
-    row-gap: 8px;
-    padding: 12px 14px;
-  }
-  .shop-title { grid-area: title; }
-  .shop-disclosure { grid-area: disclosure; text-align: right; }
-  .shop-chips { grid-area: chips; }
-  .shop-mat { grid-area: mat; min-height: 46px; padding: 0 14px; white-space: nowrap; }
-  .shop-weight-btn { grid-area: weight; min-height: 46px; padding: 0 14px; white-space: nowrap; }
+.cb-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #e5252a;
+  font-size: 11.5px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.2px;
 }
-.shop-title {
+.cb-label {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.cb-disclosure {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.cb-cta {
+  flex-shrink: 0;
+  min-height: 46px;
+  padding: 0 17px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff6b2b 0%, #ff8a4c 100%);
+  color: #101318;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14.5px;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(255, 107, 44, 0.38);
+}
+.cb-cta:active { transform: scale(0.97); }
+
+/* ===== Coupang Purchase Bottom Sheet ===== */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+.sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+.shop-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 16px calc(18px + env(safe-area-inset-bottom));
+  background: #181c24;
+  border: 1px solid rgba(255, 107, 44, 0.55);
+  border-bottom: none;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.55);
+  transform: translateY(105%);
+  visibility: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 0.9, 0.3, 1), visibility 0s linear 0.28s;
+}
+.shop-sheet.open {
+  transform: translateY(0);
+  visibility: visible;
+  transition: transform 0.28s cubic-bezier(0.22, 0.9, 0.3, 1), visibility 0s linear 0s;
+}
+.sheet-handle {
+  width: 42px;
+  height: 4px;
+  border-radius: 999px;
+  background: #3a4352;
+  margin: 0 auto 2px;
+  flex-shrink: 0;
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sheet-head h3 {
   margin: 0;
   font-family: 'Do Hyeon', 'Pretendard', sans-serif;
-  font-size: 18px;
   font-weight: 400;
-  line-height: 1.3;
+  font-size: 19px;
   color: var(--text);
 }
-.shop-badge {
-  font-family: 'Pretendard', sans-serif;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--work);
-  margin-left: 4px;
-  white-space: nowrap;
+.sheet-close {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 15px;
+  cursor: pointer;
 }
-.shop-chips {
+.sheet-close:active { transform: scale(0.94); }
+.sheet-chips {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 6px;
 }
-.shop-chip {
+.sheet-chip {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 46px;
-  padding: 0 4px;
-  border-radius: 11px;
-  border: 1px solid rgba(255,107,44,0.55);
-  background: rgba(255,107,44,0.12);
+  gap: 1px;
+  min-height: 58px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 107, 44, 0.55);
+  background: rgba(255, 107, 44, 0.12);
   color: var(--text);
-  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: 0.3px;
   text-decoration: none;
   white-space: nowrap;
   transition: background 0.15s ease, transform 0.1s ease;
 }
-.shop-chip:hover { background: rgba(255,107,44,0.24); }
-.shop-chip:active { transform: scale(0.96); }
-.shop-mat {
+.sheet-chip:hover { background: rgba(255, 107, 44, 0.24); }
+.sheet-chip:active { transform: scale(0.96); }
+.sheet-chip strong {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.3px;
+}
+.sheet-chip span {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.sheet-mat {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 48px;
+  min-height: 50px;
   padding: 8px 10px;
-  border-radius: 12px;
+  border-radius: 13px;
   background: linear-gradient(90deg, #ff6b2b 0%, #ff8a4c 100%);
   color: #101318;
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 800;
   text-align: center;
   text-decoration: none;
 }
-.shop-mat:active { transform: scale(0.98); }
-.shop-weight-btn {
+.sheet-mat:active { transform: scale(0.98); }
+.sheet-weight {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 44px;
-  padding: 0 10px;
-  border-radius: 12px;
+  min-height: 48px;
+  padding: 0 12px;
+  border-radius: 13px;
   border: 1px solid var(--line);
   background: var(--panel-2);
   color: var(--text);
   font-family: 'Pretendard', sans-serif;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 800;
   cursor: pointer;
 }
-.shop-weight-btn:active { transform: scale(0.98); }
-.shop-disclosure {
-  margin: 0;
+.sheet-weight:active { transform: scale(0.98); }
+.sheet-disclosure {
+  margin: 2px 0 0;
   font-size: 11px;
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--muted);
+  text-align: center;
 }
-@media (max-width: 380px) {
-  .shop-title { font-size: 16.5px; }
-  .shop-chip { font-size: 17px; }
-  .shop-mat { font-size: 13.5px; }
+
+@media (max-width: 420px) {
+  .topbar { gap: 6px; }
+  .top-left { gap: 6px; }
+  .icon-btn { min-width: 42px; min-height: 42px; padding: 0 9px; font-size: 12px; }
+  .menu-btn { width: 42px; min-width: 42px; padding: 0; font-size: 19px; }
+  .cb-label { font-size: 13px; }
+  .cb-cta { min-height: 44px; padding: 0 14px; font-size: 14px; }
+  .sheet-mat { font-size: 14px; }
+}
+@media (max-width: 360px) {
+  .brand h1 { font-size: 18px; }
+  .brand .sub { font-size: 11px; }
+  .icon-btn { padding: 0 7px; font-size: 11.5px; }
+  .cb-cta { padding: 0 12px; font-size: 13px; }
 }
 </style>
 </head>
 <body>
 <div class="app">
 
-  <div class="topbar">
-    <div class="brand">
-      <h1>🔥 케틀벨 타이머</h1>
-      <div class="sub">
-        <span>불혹몬스터tv 6동작</span>
-        <span id="streakPill" class="streak-pill">🔥 0일 연속</span>
+  <header class="topbar">
+    <div class="top-left">
+      <button id="menuBtn" type="button" class="icon-btn menu-btn" aria-label="메뉴 열기" aria-controls="navDrawer" aria-expanded="false">☰</button>
+      <div class="brand">
+        <h1>🔥 케틀벨 타이머</h1>
+        <div class="sub">
+          <span>불혹몬스터tv 6동작</span>
+          <span id="streakPill" class="streak-pill">🔥 0일 연속</span>
+        </div>
       </div>
     </div>
     <div class="top-actions">
       <button id="musicBtn" class="icon-btn on-music" aria-label="운동 음악 켜기 끄기">🎵 음악 ON</button>
       <button id="sfxBtn" class="icon-btn" aria-label="효과음 켜기 끄기">🔔</button>
     </div>
-  </div>
-
-  <div class="tabs">
-    <button class="tab-btn active" data-tab="workout">🔥 풀오토</button>
-    <button class="tab-btn" data-tab="weight">⚖️ 무게</button>
-    <button class="tab-btn" data-tab="pose">🧘 자세</button>
-    <button class="tab-btn" data-tab="record">📅 기록</button>
-  </div>
+  </header>
 
   <!-- TAB 1: FULL AUTO WORKOUT -->
   <section id="view-workout" class="view active">
-    <!-- Landing Shop Card: Coupang Partners links visible on first screen -->
-    <section class="shop-card" id="shopCard" aria-labelledby="shopTitle">
-      <h3 class="shop-title" id="shopTitle">🛒 바로 시작 케틀벨 · 매트 <span class="shop-badge">(쿠팡 로켓배송)</span></h3>
-      <div class="shop-chips">
-        <a class="shop-chip" data-shop-link="4" href="https://link.coupang.com/a/jTwj0YAPYW" target="_blank" rel="noopener noreferrer sponsored" aria-label="4kg 케틀벨 쿠팡에서 보기">4kg</a>
-        <a class="shop-chip" data-shop-link="6" href="https://link.coupang.com/a/jTwpILOjbo" target="_blank" rel="noopener noreferrer sponsored" aria-label="6kg 케틀벨 쿠팡에서 보기">6kg</a>
-        <a class="shop-chip" data-shop-link="8" href="https://link.coupang.com/a/jTwq3NRito" target="_blank" rel="noopener noreferrer sponsored" aria-label="8kg 케틀벨 쿠팡에서 보기">8kg</a>
-        <a class="shop-chip" data-shop-link="12" href="https://link.coupang.com/a/jTwsS6AE4O" target="_blank" rel="noopener noreferrer sponsored" aria-label="12kg 케틀벨 쿠팡에서 보기">12kg</a>
-        <a class="shop-chip" data-shop-link="16" href="https://link.coupang.com/a/jTwtXKpmQ8" target="_blank" rel="noopener noreferrer sponsored" aria-label="16kg 케틀벨 쿠팡에서 보기">16kg</a>
-      </div>
-      <a class="shop-mat" data-shop-link="mat" href="https://link.coupang.com/a/jTwvtK2BLU" target="_blank" rel="noopener noreferrer sponsored">🛒 층간소음 트레이닝 매트 보러가기</a>
-      <button type="button" class="shop-weight-btn" id="shopWeightBtn">⚖️ 내 적정 무게 3초 만에 찾기 →</button>
-      <p class="shop-disclosure">이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-    </section>
-
     <div class="grid-2">
       <div id="stage" class="timer-stage">
         <div id="coachBanner" class="coach-banner">시작이 반이에요! 호흡 챙겨가며 가요</div>
@@ -1380,12 +1631,12 @@ body {
         <div class="wt-next" id="wtNextKg">익숙해지면 → 12kg 추천</div>
         <div class="wt-reason" id="wtReason"></div>
         <div class="wt-cta-row" id="wtCtaRow">
-          <a class="wt-cta" data-wt-link="4" href="https://link.coupang.com/a/jTwj0YAPYW" target="_blank" rel="noopener noreferrer" style="display:none;">4kg 케틀벨 인기순 보러가기</a>
-          <a class="wt-cta" data-wt-link="6" href="https://link.coupang.com/a/jTwpILOjbo" target="_blank" rel="noopener noreferrer" style="display:none;">6kg 케틀벨 인기순 보러가기</a>
-          <a class="wt-cta" data-wt-link="8" href="https://link.coupang.com/a/jTwq3NRito" target="_blank" rel="noopener noreferrer">8kg 케틀벨 인기순 보러가기</a>
-          <a class="wt-cta" data-wt-link="12" href="https://link.coupang.com/a/jTwsS6AE4O" target="_blank" rel="noopener noreferrer" style="display:none;">12kg 케틀벨 인기순 보러가기</a>
-          <a class="wt-cta" data-wt-link="16" href="https://link.coupang.com/a/jTwtXKpmQ8" target="_blank" rel="noopener noreferrer" style="display:none;">16kg 케틀벨 인기순 보러가기</a>
-          <a class="wt-cta sub" data-wt-link="mat" href="https://link.coupang.com/a/jTwvtK2BLU" target="_blank" rel="noopener noreferrer">층간소음 트레이닝 매트 같이 보기</a>
+          <a class="wt-cta" data-wt-link="4" href="https://link.coupang.com/a/jTwj0YAPYW" target="_blank" rel="noopener noreferrer sponsored" style="display:none;">쿠팡에서 4kg 구매하러 가기 →</a>
+          <a class="wt-cta" data-wt-link="6" href="https://link.coupang.com/a/jTwpILOjbo" target="_blank" rel="noopener noreferrer sponsored" style="display:none;">쿠팡에서 6kg 구매하러 가기 →</a>
+          <a class="wt-cta" data-wt-link="8" href="https://link.coupang.com/a/jTwq3NRito" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 8kg 구매하러 가기 →</a>
+          <a class="wt-cta" data-wt-link="12" href="https://link.coupang.com/a/jTwsS6AE4O" target="_blank" rel="noopener noreferrer sponsored" style="display:none;">쿠팡에서 12kg 구매하러 가기 →</a>
+          <a class="wt-cta" data-wt-link="16" href="https://link.coupang.com/a/jTwtXKpmQ8" target="_blank" rel="noopener noreferrer sponsored" style="display:none;">쿠팡에서 16kg 구매하러 가기 →</a>
+          <a class="wt-cta sub" data-wt-link="mat" href="https://link.coupang.com/a/jTwvtK2BLU" target="_blank" rel="noopener noreferrer sponsored">쿠팡에서 층간소음 매트 구매하러 가기 →</a>
         </div>
         <div class="wt-disclosure" id="wtDisclosure">
           이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
@@ -1501,6 +1752,67 @@ body {
   </section>
 
 </div>
+
+<!-- Slide-over Menu Drawer (hamburger ☰) -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="navDrawer" aria-hidden="true" aria-label="메뉴">
+  <div class="drawer-head">
+    <div class="drawer-brand">🔥 케틀벨 타이머</div>
+    <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="메뉴 닫기">✕</button>
+  </div>
+  <nav class="drawer-nav" aria-label="주요 메뉴">
+    <button type="button" class="tab-btn active" data-tab="workout">🔥 풀오토</button>
+    <button type="button" class="tab-btn" data-tab="weight">⚖️ 무게</button>
+    <button type="button" class="tab-btn" data-tab="pose">🧘 자세</button>
+    <button type="button" class="tab-btn" data-tab="record">📅 기록</button>
+  </nav>
+  <div class="drawer-shop">
+    <div class="drawer-shop-title"><span class="cb-badge">쿠팡</span> 케틀벨 · 매트 바로 구매</div>
+    <div class="drawer-shop-chips">
+      <a href="https://link.coupang.com/a/jTwj0YAPYW" target="_blank" rel="noopener noreferrer sponsored" aria-label="4kg 케틀벨 쿠팡에서 보기">4kg</a>
+      <a href="https://link.coupang.com/a/jTwpILOjbo" target="_blank" rel="noopener noreferrer sponsored" aria-label="6kg 케틀벨 쿠팡에서 보기">6kg</a>
+      <a href="https://link.coupang.com/a/jTwq3NRito" target="_blank" rel="noopener noreferrer sponsored" aria-label="8kg 케틀벨 쿠팡에서 보기">8kg</a>
+      <a href="https://link.coupang.com/a/jTwsS6AE4O" target="_blank" rel="noopener noreferrer sponsored" aria-label="12kg 케틀벨 쿠팡에서 보기">12kg</a>
+      <a href="https://link.coupang.com/a/jTwtXKpmQ8" target="_blank" rel="noopener noreferrer sponsored" aria-label="16kg 케틀벨 쿠팡에서 보기">16kg</a>
+    </div>
+    <a class="drawer-shop-mat" href="https://link.coupang.com/a/jTwvtK2BLU" target="_blank" rel="noopener noreferrer sponsored">🛒 층간소음 매트 구매하러 가기 →</a>
+    <p class="cb-disclosure">이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </div>
+</aside>
+
+<!-- Bottom Sticky Coupang Bar -->
+<div class="coupang-bar" id="coupangBar" role="region" aria-label="쿠팡 구매 링크">
+  <div class="cb-main">
+    <div class="cb-info">
+      <div class="cb-line">
+        <span class="cb-badge">쿠팡</span>
+        <span class="cb-label">케틀벨 · 층간소음 매트</span>
+      </div>
+      <p class="cb-disclosure">이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+    <button type="button" class="cb-cta" id="shopOpenBtn" aria-controls="shopSheet" aria-haspopup="dialog" aria-expanded="false">구매하러 가기 →</button>
+  </div>
+</div>
+
+<!-- Coupang Partners Purchase Bottom Sheet -->
+<div class="sheet-backdrop" id="shopSheetBackdrop"></div>
+<section class="shop-sheet" id="shopSheet" role="dialog" aria-modal="true" aria-labelledby="shopSheetTitle" aria-hidden="true">
+  <div class="sheet-handle" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h3 id="shopSheetTitle">🛒 케틀벨 · 매트 바로 구매</h3>
+    <button type="button" class="sheet-close" id="shopCloseBtn" aria-label="구매 창 닫기">✕</button>
+  </div>
+  <div class="sheet-chips">
+    <a class="sheet-chip" href="https://link.coupang.com/a/jTwj0YAPYW" target="_blank" rel="noopener noreferrer sponsored" aria-label="4kg 케틀벨 쿠팡에서 보기"><strong>4kg</strong><span>케틀벨</span></a>
+    <a class="sheet-chip" href="https://link.coupang.com/a/jTwpILOjbo" target="_blank" rel="noopener noreferrer sponsored" aria-label="6kg 케틀벨 쿠팡에서 보기"><strong>6kg</strong><span>케틀벨</span></a>
+    <a class="sheet-chip" href="https://link.coupang.com/a/jTwq3NRito" target="_blank" rel="noopener noreferrer sponsored" aria-label="8kg 케틀벨 쿠팡에서 보기"><strong>8kg</strong><span>케틀벨</span></a>
+    <a class="sheet-chip" href="https://link.coupang.com/a/jTwsS6AE4O" target="_blank" rel="noopener noreferrer sponsored" aria-label="12kg 케틀벨 쿠팡에서 보기"><strong>12kg</strong><span>케틀벨</span></a>
+    <a class="sheet-chip" href="https://link.coupang.com/a/jTwtXKpmQ8" target="_blank" rel="noopener noreferrer sponsored" aria-label="16kg 케틀벨 쿠팡에서 보기"><strong>16kg</strong><span>케틀벨</span></a>
+  </div>
+  <a class="sheet-mat" href="https://link.coupang.com/a/jTwvtK2BLU" target="_blank" rel="noopener noreferrer sponsored">🛒 층간소음 매트 구매하러 가기 →</a>
+  <button type="button" class="sheet-weight" id="shopWeightBtn">⚖️ 내 적정 무게 3초 찾기 →</button>
+  <p class="sheet-disclosure">이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+</section>
 
 <!-- Real Music Loops -->
 <audio id="audWork" src="audio/workout.mp3" loop preload="auto"></audio>
@@ -1758,7 +2070,11 @@ body {
     }
   }
   document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    btn.addEventListener('click', () => {
+      activateTab(btn.dataset.tab, { scroll: true });
+      closeDrawer();
+      closeSheet();
+    });
   });
   // Deep link: ?tab=weight (also #weight, ?tab=guide, ?tab=log). Applied at init below.
   function applyTabFromUrl() {
@@ -1770,6 +2086,63 @@ body {
     } catch (e) {}
     if (name) activateTab(name);
   }
+
+  // Slide-over Menu Drawer (☰) & Coupang Purchase Bottom Sheet
+  const menuBtn = document.getElementById('menuBtn');
+  const navDrawer = document.getElementById('navDrawer');
+  const drawerBackdrop = document.getElementById('drawerBackdrop');
+  const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+  const shopSheet = document.getElementById('shopSheet');
+  const shopSheetBackdrop = document.getElementById('shopSheetBackdrop');
+  const shopOpenBtn = document.getElementById('shopOpenBtn');
+  const shopCloseBtn = document.getElementById('shopCloseBtn');
+
+  function syncScrollLock() {
+    const lock = navDrawer.classList.contains('open') || shopSheet.classList.contains('open');
+    document.body.classList.toggle('no-scroll', lock);
+  }
+  function openDrawer() {
+    closeSheet();
+    navDrawer.classList.add('open');
+    navDrawer.setAttribute('aria-hidden', 'false');
+    drawerBackdrop.classList.add('open');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    syncScrollLock();
+  }
+  function closeDrawer() {
+    navDrawer.classList.remove('open');
+    navDrawer.setAttribute('aria-hidden', 'true');
+    drawerBackdrop.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    syncScrollLock();
+  }
+  function openSheet() {
+    closeDrawer();
+    shopSheet.classList.add('open');
+    shopSheet.setAttribute('aria-hidden', 'false');
+    shopSheetBackdrop.classList.add('open');
+    shopOpenBtn.setAttribute('aria-expanded', 'true');
+    syncScrollLock();
+  }
+  function closeSheet() {
+    shopSheet.classList.remove('open');
+    shopSheet.setAttribute('aria-hidden', 'true');
+    shopSheetBackdrop.classList.remove('open');
+    shopOpenBtn.setAttribute('aria-expanded', 'false');
+    syncScrollLock();
+  }
+  menuBtn.addEventListener('click', openDrawer);
+  drawerCloseBtn.addEventListener('click', closeDrawer);
+  drawerBackdrop.addEventListener('click', closeDrawer);
+  shopOpenBtn.addEventListener('click', openSheet);
+  shopCloseBtn.addEventListener('click', closeSheet);
+  shopSheetBackdrop.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (shopSheet.classList.contains('open')) closeSheet();
+      else if (navDrawer.classList.contains('open')) closeDrawer();
+    }
+  });
 
   // Top Toggles
   const musicBtn = document.getElementById('musicBtn');
@@ -2235,7 +2608,10 @@ body {
     document.querySelector('.tab-btn[data-tab="weight"]').click();
   });
   const shopWeightBtn = document.getElementById('shopWeightBtn');
-  if (shopWeightBtn) shopWeightBtn.addEventListener('click', () => activateTab('weight', { scroll: true }));
+  if (shopWeightBtn) shopWeightBtn.addEventListener('click', () => {
+    closeSheet();
+    activateTab('weight', { scroll: true });
+  });
   document.getElementById('manualStampTopBtn').addEventListener('click', () => {
     const k = todayKey();
     if (!isDayDone(k)) {
