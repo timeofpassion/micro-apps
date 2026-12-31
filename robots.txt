@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://timeofpassion.github.io/micro-apps/sitemap.xml
