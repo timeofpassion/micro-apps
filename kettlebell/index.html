@@ -40,7 +40,7 @@ html, body {
 }
 
 body {
-  padding: 12px 14px calc(100px + env(safe-area-inset-bottom));
+  padding: 12px 14px calc(122px + env(safe-area-inset-bottom));
 }
 body.no-scroll { overflow: hidden; }
 
@@ -1185,29 +1185,20 @@ body.no-scroll { overflow: hidden; }
   line-height: 1.45;
 }
 
-/* ===== Bottom Sticky Coupang Bar (Design B variant) ===== */
+/* ===== Bottom Sticky Coupang Bar (Design Option 2: thumbnail + Rocket pill) ===== */
 .coupang-bar {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 40;
-  background: rgba(14, 17, 22, 0.95);
-  border-top: 1px solid rgba(255, 107, 44, 0.55);
-  box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.5);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-}
-.coupang-bar::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -1px;
-  height: 2px;
-  background: linear-gradient(90deg, rgba(255,107,44,0), #ff6b2b 28%, #ffb088 50%, #ff6b2b 72%, rgba(255,107,44,0));
-  pointer-events: none;
+  background: rgba(20, 24, 33, 0.97);
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
 }
 .cb-main {
   max-width: 960px;
@@ -1216,6 +1207,17 @@ body.no-scroll { overflow: hidden; }
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+}
+.cb-thumb {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  object-fit: cover;
+  display: block;
+  background: #1c2028;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 .cb-info {
   min-width: 0;
@@ -1227,7 +1229,7 @@ body.no-scroll { overflow: hidden; }
 .cb-line {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   min-width: 0;
 }
 .cb-badge {
@@ -1235,8 +1237,8 @@ body.no-scroll { overflow: hidden; }
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  padding: 3px 8px;
-  border-radius: 7px;
+  padding: 2px 8px 3px;
+  border-radius: 999px;
   background: #ffffff;
   color: #e5252a;
   font-size: 11.5px;
@@ -1244,10 +1246,26 @@ body.no-scroll { overflow: hidden; }
   line-height: 1.15;
   letter-spacing: -0.2px;
 }
-.cb-label {
-  font-size: 13.5px;
+.cb-rocket {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 2px 8px 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #3a9ec9 0%, #2f88b4 100%);
+  color: #ffffff;
+  font-size: 11px;
   font-weight: 800;
-  color: var(--text);
+  line-height: 1.15;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+.cb-label {
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.35px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1255,24 +1273,26 @@ body.no-scroll { overflow: hidden; }
 }
 .cb-disclosure {
   margin: 0;
-  font-size: 10px;
+  font-size: 9.5px;
   line-height: 1.35;
-  color: var(--muted);
+  letter-spacing: -0.25px;
+  color: #98A2B3;
+  word-break: keep-all;
 }
 .cb-cta {
   flex-shrink: 0;
   min-height: 46px;
-  padding: 0 17px;
+  padding: 0 15px;
   border: none;
   border-radius: 999px;
-  background: linear-gradient(90deg, #ff6b2b 0%, #ff8a4c 100%);
-  color: #101318;
+  background: linear-gradient(180deg, #ff7b40 0%, #fe6a2c 100%);
+  color: #1a0d05;
   font-family: 'Pretendard', sans-serif;
   font-size: 14.5px;
   font-weight: 900;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(255, 107, 44, 0.38);
+  box-shadow: 0 4px 16px rgba(254, 106, 44, 0.36);
 }
 .cb-cta:active { transform: scale(0.97); }
 
@@ -1428,7 +1448,7 @@ body.no-scroll { overflow: hidden; }
   .top-left { gap: 6px; }
   .icon-btn { min-width: 42px; min-height: 42px; padding: 0 9px; font-size: 12px; }
   .menu-btn { width: 42px; min-width: 42px; padding: 0; font-size: 19px; }
-  .cb-label { font-size: 13px; }
+  .cb-label { font-size: 14px; }
   .cb-cta { min-height: 44px; padding: 0 14px; font-size: 14px; }
   .sheet-mat { font-size: 14px; }
 }
@@ -1436,7 +1456,16 @@ body.no-scroll { overflow: hidden; }
   .brand h1 { font-size: 18px; }
   .brand .sub { font-size: 11px; }
   .icon-btn { padding: 0 7px; font-size: 11.5px; }
+  .cb-main { gap: 8px; }
+  .cb-thumb { width: 44px; height: 44px; border-radius: 11px; }
+  .cb-badge { font-size: 11px; padding: 2px 7px 3px; }
+  .cb-rocket { font-size: 10.5px; padding: 2px 7px 3px; }
+  .cb-label { font-size: 13.5px; }
+  .cb-disclosure { font-size: 9px; }
   .cb-cta { padding: 0 12px; font-size: 13px; }
+}
+@media (min-width: 780px) {
+  .cb-thumb { width: 50px; height: 50px; }
 }
 </style>
 </head>
@@ -1783,14 +1812,16 @@ body.no-scroll { overflow: hidden; }
 <!-- Bottom Sticky Coupang Bar -->
 <div class="coupang-bar" id="coupangBar" role="region" aria-label="쿠팡 구매 링크">
   <div class="cb-main">
+    <img class="cb-thumb" src="assets/kb-thumb.jpg" alt="케틀벨" width="46" height="46" loading="eager" decoding="async">
     <div class="cb-info">
       <div class="cb-line">
         <span class="cb-badge">쿠팡</span>
-        <span class="cb-label">케틀벨 · 층간소음 매트</span>
+        <span class="cb-rocket">🚀 로켓배송</span>
       </div>
+      <div class="cb-label">4~16kg 케틀벨 · 매트</div>
       <p class="cb-disclosure">이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </div>
-    <button type="button" class="cb-cta" id="shopOpenBtn" aria-controls="shopSheet" aria-haspopup="dialog" aria-expanded="false">구매하러 가기 →</button>
+    <button type="button" class="cb-cta" id="shopOpenBtn" aria-controls="shopSheet" aria-haspopup="dialog" aria-expanded="false">보러가기 →</button>
   </div>
 </div>
 
