@@ -1753,6 +1753,168 @@ body.intro-open .intro-view { display: flex; }
   .intro-btn { min-height: 70px; padding: 8px 12px; }
   .intro-foot { padding-top: 10px; }
 }
+
+/* ===== 곧 시작합니다: 5→4→3→2→1 카운트다운 전용 화면 ===== */
+body.cd-open { overflow: hidden; }
+.cd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 20px) 22px calc(env(safe-area-inset-bottom, 0px) + 24px);
+  background:
+    radial-gradient(ellipse 95% 50% at 50% 30%, rgba(255, 122, 42, 0.20) 0%, rgba(15, 17, 21, 0) 68%),
+    radial-gradient(ellipse 80% 44% at 50% 86%, rgba(250, 204, 21, 0.08) 0%, rgba(15, 17, 21, 0) 72%),
+    #0f1115;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0s linear 0.22s;
+}
+.cd-overlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.18s ease, visibility 0s linear 0s;
+}
+.cd-inner {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.cd-title {
+  margin: 0;
+  font-family: 'Do Hyeon', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  font-size: clamp(30px, 8.8vw, 38px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  color: #F8F4EC;
+  text-shadow: 0 2px 18px rgba(255, 120, 30, 0.22);
+}
+.cd-ring {
+  position: relative;
+  width: min(264px, 72vw);
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cd-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.cd-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.08);
+  stroke-width: 8;
+}
+.cd-ring-fg {
+  fill: none;
+  stroke: url(#cdRingGrad);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.26s linear;
+}
+.cd-num {
+  position: relative;
+  font-family: 'Do Hyeon', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  font-size: clamp(118px, 33vw, 146px);
+  font-weight: 400;
+  line-height: 1;
+  background: linear-gradient(180deg, #FFF0C2 0%, #FFD07A 46%, #FF9A2E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 4px 22px rgba(255, 140, 50, 0.34));
+}
+.cd-num.pop { animation: cdPop 0.42s cubic-bezier(0.22, 0.9, 0.3, 1); }
+@keyframes cdPop {
+  0% { transform: scale(1.26); opacity: 0.3; }
+  55% { transform: scale(0.95); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.cd-next {
+  margin-top: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 107, 44, 0.38);
+  background: rgba(255, 107, 44, 0.13);
+  color: #FFC08A;
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.25px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.cd-cue {
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  line-height: 1.4;
+  color: #D8D2C8;
+}
+.cd-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin-top: 26px;
+}
+.cd-btn {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 999px;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease;
+}
+.cd-btn:active { transform: scale(0.975); }
+.cd-btn-skip {
+  border: 1px solid rgba(255, 107, 44, 0.5);
+  background: rgba(255, 107, 44, 0.10);
+  color: #FFB27A;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+.cd-btn-cancel {
+  min-height: 48px;
+  border: none;
+  background: transparent;
+  color: #A7ADB8;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+@media (max-height: 660px) {
+  .cd-title { font-size: 28px; }
+  .cd-ring { width: min(200px, 56vw); margin-top: 10px; }
+  .cd-num { font-size: clamp(96px, 28vw, 118px); }
+  .cd-next { margin-top: 14px; }
+  .cd-actions { margin-top: 18px; }
+  .cd-btn { min-height: 46px; }
+}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E7VF7ND3B3"></script>
@@ -1793,6 +1955,33 @@ body.intro-open .intro-view { display: flex; }
     </div>
 
     <div class="intro-foot">가입·로그인 없이 바로 시작</div>
+  </div>
+</div>
+
+<!-- 곧 시작합니다 카운트다운 전용 화면 (5 → 4 → 3 → 2 → 1) -->
+<div id="countdownOverlay" class="cd-overlay" role="dialog" aria-modal="true" aria-labelledby="cdTitle" aria-label="곧 시작합니다" aria-hidden="true">
+  <div class="cd-inner">
+    <h2 id="cdTitle" class="cd-title">곧 시작합니다</h2>
+    <div class="cd-ring">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="cdRingGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFD166"/>
+            <stop offset="55%" stop-color="#FF8A3D"/>
+            <stop offset="100%" stop-color="#FF5E00"/>
+          </linearGradient>
+        </defs>
+        <circle class="cd-ring-bg" cx="100" cy="100" r="88"></circle>
+        <circle class="cd-ring-fg" id="cdRingFg" cx="100" cy="100" r="88" transform="rotate(-90 100 100)" stroke-dasharray="552.92" stroke-dashoffset="0"></circle>
+      </svg>
+      <div class="cd-num" id="cdNum" aria-live="assertive">5</div>
+    </div>
+    <div class="cd-next" id="cdNext">첫 동작 · 1. 케틀벨 로우</div>
+    <div class="cd-cue">자세 잡고 호흡만 준비하세요</div>
+    <div class="cd-actions">
+      <button type="button" id="cdSkipBtn" class="cd-btn cd-btn-skip">건너뛰기 →</button>
+      <button type="button" id="cdCancelBtn" class="cd-btn cd-btn-cancel">← 돌아가기</button>
+    </div>
   </div>
 </div>
 
@@ -2864,6 +3053,7 @@ body.intro-open .intro-view { display: flex; }
       overallRemain.textContent = '남은 시간 00:00';
       startPauseBtn.textContent = '↻ 다시 하기';
       coachBanner.classList.remove('show');
+      hideCountdown();
       renderExerciseList();
       return;
     }
@@ -2911,6 +3101,7 @@ body.intro-open .intro-view { display: flex; }
     coachBanner.classList.toggle('show', !!msg && running);
 
     startPauseBtn.textContent = running ? '⏸ 일시정지' : (doneSoFar > 0 ? '▶ 계속하기' : '▶ 시작');
+    paintCountdown(seg);
     renderExerciseList();
   }
 
@@ -2987,6 +3178,77 @@ body.intro-open .intro-view { display: flex; }
     renderWorkout();
   }
 
+  // ===== 곧 시작합니다: 5→4→3→2→1 카운트다운 전용 화면 제어 =====
+  const cdOverlay = document.getElementById('countdownOverlay');
+  const cdNum = document.getElementById('cdNum');
+  const cdRingFg = document.getElementById('cdRingFg');
+  const cdNext = document.getElementById('cdNext');
+  const CD_CIRC = 552.92;
+  let cdShownDigit = -1;
+
+  function hideCountdown() {
+    if (!cdOverlay) return;
+    cdOverlay.classList.remove('show');
+    cdOverlay.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('cd-open');
+    cdShownDigit = -1;
+  }
+
+  function paintCountdown(seg) {
+    if (!cdOverlay) return;
+    const show = !!seg && seg.kind === 'prep' && running && !finished && !document.body.classList.contains('intro-open');
+    if (!show) { hideCountdown(); return; }
+    const digit = Math.max(1, Math.min(prepSec, Math.ceil(segRemain)));
+    if (cdShownDigit !== digit) {
+      cdShownDigit = digit;
+      cdNum.textContent = String(digit);
+      cdNum.classList.remove('pop');
+      void cdNum.offsetWidth;
+      cdNum.classList.add('pop');
+      cdOverlay.setAttribute('aria-label', `곧 시작합니다. ${digit}초 후 시작`);
+      if (navigator.vibrate) { try { navigator.vibrate(20); } catch (e) {} }
+    }
+    const frac = seg.dur > 0 ? Math.max(0, Math.min(1, segRemain / seg.dur)) : 0;
+    cdRingFg.setAttribute('stroke-dashoffset', (CD_CIRC * (1 - frac)).toFixed(2));
+    const nextSeg = timeline[segIdx + 1];
+    if (nextSeg) {
+      const nextEx = EXERCISES[nextSeg.exIdx];
+      if (nextEx) cdNext.textContent = `첫 동작 · ${nextEx.name}`;
+    }
+    if (!cdOverlay.classList.contains('show')) {
+      cdOverlay.classList.add('show');
+      cdOverlay.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('cd-open');
+    }
+  }
+
+  function skipCountdown() {
+    if (!timeline[segIdx] || timeline[segIdx].kind !== 'prep') return;
+    if (segIdx + 1 < timeline.length) {
+      segIdx++;
+      segRemain = timeline[segIdx].dur;
+    }
+    lastBeepSec = -1;
+    duckMusic(false);
+    running = true;
+    if (!tickTimer) tickTimer = setInterval(stepTick, 250);
+    chimeGo();
+    syncAudio(timeline[segIdx].kind === 'work' ? 'work' : 'rest');
+    renderWorkout();
+  }
+
+  function cancelCountdown() {
+    if (running) pauseWorkout();
+    finished = false;
+    segIdx = 0;
+    segRemain = timeline[0].dur;
+    lastBeepSec = -1;
+    renderWorkout();
+    openIntro();
+  }
+  document.getElementById('cdSkipBtn').addEventListener('click', skipCountdown);
+  document.getElementById('cdCancelBtn').addEventListener('click', cancelCountdown);
+
   startPauseBtn.addEventListener('click', () => {
     if (running) pauseWorkout(); else startWorkout();
   });
@@ -3008,6 +3270,8 @@ body.intro-open .intro-view { display: flex; }
     pauseWorkout();
     finished = false; segIdx = 0; segRemain = timeline[0].dur; lastBeepSec = -1;
     renderWorkout();
+    // 처음부터 리셋 = 인트로로 돌아가 대기 상태로 되돌린다 (다시 시작하면 5→1 카운트다운부터)
+    openIntro();
   });
   document.getElementById('doneRecordBtn').addEventListener('click', () => {
     document.querySelector('.tab-btn[data-tab="record"]').click();
@@ -3313,6 +3577,7 @@ body.intro-open .intro-view { display: flex; }
   }
   function openIntro() {
     if (running) pauseWorkout();
+    hideCountdown();
     document.body.classList.add('intro-open');
     const iv = document.getElementById('introView');
     if (iv) iv.scrollTop = 0;
