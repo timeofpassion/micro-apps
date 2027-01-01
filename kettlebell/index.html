@@ -1467,6 +1467,292 @@ body.no-scroll { overflow: hidden; }
 @media (min-width: 780px) {
   .cb-thumb { width: 50px; height: 50px; }
 }
+
+/* Header title as home button */
+.brand-title-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin: -9px 0;
+  padding: 0 2px 0 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  -webkit-tap-highlight-color: transparent;
+}
+.brand-title-btn::after {
+  content: '\2302';
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--muted);
+  opacity: 0.8;
+  margin-left: 2px;
+  transform: translateY(1px);
+}
+.brand-title-btn:active { transform: scale(0.97); color: #FFD9A8; }
+.drawer-home-btn { margin-top: 2px; }
+
+/* ===== 시안 3: 초심플 빠른 시작 인트로 (외부 웹) ===== */
+body.intro-open {
+  padding: 0;
+  overflow: hidden;
+}
+body.intro-open .app { display: none; }
+
+.intro-view {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background:
+    radial-gradient(ellipse 92% 46% at 50% 21%, rgba(255, 122, 42, 0.15) 0%, rgba(15, 17, 21, 0) 68%),
+    radial-gradient(ellipse 78% 42% at 86% 74%, rgba(255, 126, 46, 0.06) 0%, rgba(15, 17, 21, 0) 72%),
+    #0f1115;
+  padding: calc(env(safe-area-inset-top, 0px) + 20px) 22px calc(var(--kb-bar-h, 98px) + 12px);
+}
+body.intro-open .intro-view { display: flex; }
+
+.intro-menu-btn {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 12px);
+  left: 12px;
+  z-index: 2;
+  background: rgba(26, 31, 38, 0.82);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.intro-inner {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100%;
+}
+
+.intro-hero {
+  position: relative;
+  width: min(244px, 66vw);
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.intro-hero::before {
+  content: '';
+  position: absolute;
+  inset: 4% 10% 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 105, 24, 0.34) 0%, rgba(255, 92, 12, 0.10) 46%, rgba(255, 92, 12, 0) 70%);
+  filter: blur(16px);
+  z-index: 0;
+  animation: introGlow 3.8s ease-in-out infinite;
+}
+.intro-hero img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-mask-image: radial-gradient(circle closest-side at 50% 46%, #000 0%, #000 66%, rgba(0, 0, 0, 0.92) 78%, rgba(0, 0, 0, 0) 100%);
+  mask-image: radial-gradient(circle closest-side at 50% 46%, #000 0%, #000 66%, rgba(0, 0, 0, 0.92) 78%, rgba(0, 0, 0, 0) 100%);
+}
+@keyframes introGlow {
+  0%, 100% { opacity: 0.78; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.intro-title {
+  margin: 4px 0 0;
+  font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+  font-size: clamp(40px, 11.8vw, 48px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.2px;
+  text-align: center;
+  white-space: nowrap;
+}
+.intro-title .w { color: #F8F4EC; }
+.intro-title .g {
+  background: linear-gradient(180deg, #FFEDB8 0%, #FFD07A 48%, #FFA23F 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(255, 140, 50, 0.28));
+}
+
+.intro-sub {
+  margin: 9px 0 0;
+  font-size: 15.5px;
+  font-weight: 500;
+  letter-spacing: -0.35px;
+  line-height: 1.4;
+  color: #ECE6DC;
+  text-align: center;
+}
+
+.intro-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 28px;
+}
+.intro-btn {
+  width: 100%;
+  min-height: 86px;
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease;
+}
+.intro-btn:active { transform: scale(0.975); }
+.intro-btn .t {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.intro-btn .s {
+  display: block;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.intro-btn-primary {
+  background: linear-gradient(180deg, #FF7D21 0%, #FF5E00 100%);
+  border: 1px solid rgba(255, 178, 112, 0.4);
+  color: #1B1007;
+  box-shadow:
+    0 10px 28px rgba(255, 95, 0, 0.28),
+    0 0 20px rgba(255, 118, 28, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  animation: introBtnGlow 3.4s ease-in-out infinite;
+}
+.intro-btn-primary .t {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.3px;
+}
+.intro-btn-primary .s {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.25px;
+  color: rgba(32, 15, 4, 0.8);
+}
+@keyframes introBtnGlow {
+  0%, 100% {
+    box-shadow:
+      0 8px 24px rgba(255, 95, 0, 0.24),
+      0 0 16px rgba(255, 118, 28, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  50% {
+    box-shadow:
+      0 12px 34px rgba(255, 104, 16, 0.34),
+      0 0 24px rgba(255, 130, 40, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+}
+
+.intro-btn-secondary {
+  background: linear-gradient(180deg, rgba(38, 43, 52, 0.72) 0%, rgba(23, 27, 34, 0.9) 100%);
+  border: 1px solid #303743;
+  color: var(--text);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+}
+.intro-btn-secondary .t {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+.intro-btn-secondary .s {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: #9AA4B4;
+}
+
+.intro-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 10px;
+}
+.intro-link {
+  min-height: 44px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: #E6C08A;
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.intro-link:active { color: #FFE0B2; transform: scale(0.96); }
+.intro-dot { color: #565C67; font-size: 12px; transform: translateY(-1px); }
+
+.intro-foot {
+  margin-top: auto;
+  padding-top: 20px;
+  padding-bottom: 2px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.1px;
+  color: #7B828D;
+  text-align: center;
+}
+
+@media (max-height: 780px) {
+  .intro-hero { width: min(196px, 54vw); }
+  .intro-title { font-size: 40px; }
+  .intro-actions { margin-top: 18px; gap: 12px; }
+  .intro-btn { min-height: 76px; padding: 10px 14px; }
+  .intro-foot { padding-top: 12px; }
+}
+@media (max-height: 670px) {
+  .intro-view { padding-top: calc(env(safe-area-inset-top, 0px) + 8px); }
+  .intro-hero { width: min(168px, 48vw); }
+  .intro-title { font-size: 36px; }
+  .intro-actions { margin-top: 14px; gap: 10px; }
+  .intro-btn { min-height: 70px; padding: 8px 12px; }
+  .intro-foot { padding-top: 10px; }
+}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-E7VF7ND3B3"></script>
@@ -1477,14 +1763,46 @@ body.no-scroll { overflow: hidden; }
   gtag('config', 'G-E7VF7ND3B3');
 </script>
 </head>
-<body>
+<body class="intro-open">
+
+<!-- 시안 3: 초심플 빠른 시작 인트로 -->
+<div id="introView" class="intro-view" role="main" aria-label="케틀벨 20분 타이머 시작 화면">
+  <button type="button" id="introMenuBtn" class="icon-btn menu-btn intro-menu-btn" aria-label="메뉴 열기" aria-controls="navDrawer" aria-expanded="false">☰</button>
+  <div class="intro-inner">
+    <div class="intro-hero">
+      <img src="assets/kb_fire_loop.webp" alt="불타오르는 케틀벨" width="400" height="400">
+    </div>
+    <h2 class="intro-title"><span class="w">케틀벨</span> <span class="g">20분</span></h2>
+    <p class="intro-sub">타이머가 알아서 챙기는 풀오토 운동</p>
+
+    <div class="intro-actions">
+      <button type="button" id="introStartBtn" class="intro-btn intro-btn-primary">
+        <span class="t">▶ 시작하기</span>
+        <span class="s" id="introStartSub">4세트 · 19분 20초 바로 실행</span>
+      </button>
+      <button type="button" id="introScheduleBtn" class="intro-btn intro-btn-secondary">
+        <span class="t">📅 운동 스케줄</span>
+        <span class="s">지금까지 한 기록 · 달력 표 보기</span>
+      </button>
+    </div>
+
+    <div class="intro-links">
+      <button type="button" id="introWeightBtn" class="intro-link">무게 계산</button>
+      <span class="intro-dot" aria-hidden="true">·</span>
+      <button type="button" id="introPoseBtn" class="intro-link">자세 가이드</button>
+    </div>
+
+    <div class="intro-foot">가입·로그인 없이 바로 시작</div>
+  </div>
+</div>
+
 <div class="app">
 
   <header class="topbar">
     <div class="top-left">
       <button id="menuBtn" type="button" class="icon-btn menu-btn" aria-label="메뉴 열기" aria-controls="navDrawer" aria-expanded="false">☰</button>
       <div class="brand">
-        <h1>🔥 케틀벨 타이머</h1>
+        <h1><button type="button" id="homeBtn" class="brand-title-btn" aria-label="인트로 홈으로 돌아가기" title="홈으로 돌아가기">🔥 케틀벨 타이머</button></h1>
         <div class="sub">
           <span>불혹몬스터tv 6동작</span>
           <span id="streakPill" class="streak-pill">🔥 0일 연속</span>
@@ -1802,6 +2120,7 @@ body.no-scroll { overflow: hidden; }
     <button type="button" class="tab-btn" data-tab="weight">⚖️ 무게</button>
     <button type="button" class="tab-btn" data-tab="pose">🧘 자세</button>
     <button type="button" class="tab-btn" data-tab="record">📅 기록</button>
+    <button type="button" class="tab-btn drawer-home-btn" id="drawerHomeBtn">⌂ 처음 화면</button>
   </nav>
   <div class="drawer-shop">
     <div class="drawer-shop-title"><span class="cb-badge">쿠팡</span> 케틀벨 · 매트 바로 구매</div>
@@ -2106,7 +2425,7 @@ body.no-scroll { overflow: hidden; }
     if (!btn) return;
     const prevView = document.querySelector('.view.active');
     const prevTarget = prevView ? prevView.id.replace('view-', '') : '';
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-btn[data-tab]').forEach(b => b.classList.remove('active'));
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById('view-' + btn.dataset.tab).classList.add('active');
@@ -2118,14 +2437,16 @@ body.no-scroll { overflow: hidden; }
       try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
     }
   }
-  document.querySelectorAll('.tab-btn').forEach(btn => {
+  document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
     btn.addEventListener('click', () => {
+      hideIntro();
       activateTab(btn.dataset.tab, { scroll: true, source: 'tab' });
       closeDrawer();
       closeSheet();
     });
   });
   // Deep link: ?tab=weight (also #weight, ?tab=guide, ?tab=log). Applied at init below.
+  // Returns true when a valid tab was requested so the intro screen is skipped.
   function applyTabFromUrl() {
     let name = '';
     try {
@@ -2133,7 +2454,12 @@ body.no-scroll { overflow: hidden; }
       name = params.get('tab') || '';
       if (!name && window.location.hash) name = decodeURIComponent(window.location.hash.slice(1));
     } catch (e) {}
-    if (name) activateTab(name, { source: 'deep_link' });
+    const key = String(name || '').trim().toLowerCase();
+    if (key && TAB_ALIASES[key]) {
+      activateTab(key, { source: 'deep_link' });
+      return true;
+    }
+    return false;
   }
 
   // Slide-over Menu Drawer (☰) & Coupang Purchase Bottom Sheet
@@ -2150,19 +2476,22 @@ body.no-scroll { overflow: hidden; }
     const lock = navDrawer.classList.contains('open') || shopSheet.classList.contains('open');
     document.body.classList.toggle('no-scroll', lock);
   }
+  function syncMenuExpanded(expanded) {
+    document.querySelectorAll('[aria-controls="navDrawer"]').forEach(b => b.setAttribute('aria-expanded', expanded ? 'true' : 'false'));
+  }
   function openDrawer() {
     closeSheet();
     navDrawer.classList.add('open');
     navDrawer.setAttribute('aria-hidden', 'false');
     drawerBackdrop.classList.add('open');
-    menuBtn.setAttribute('aria-expanded', 'true');
+    syncMenuExpanded(true);
     syncScrollLock();
   }
   function closeDrawer() {
     navDrawer.classList.remove('open');
     navDrawer.setAttribute('aria-hidden', 'true');
     drawerBackdrop.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', 'false');
+    syncMenuExpanded(false);
     syncScrollLock();
   }
   function openSheet() {
@@ -2717,6 +3046,7 @@ body.no-scroll { overflow: hidden; }
       buildTimeline();
       finished = false; segIdx = 0; segRemain = timeline[0].dur;
       renderWorkout();
+      paintIntroSummary();
     });
   });
 
@@ -2957,6 +3287,65 @@ body.no-scroll { overflow: hidden; }
     });
   });
 
+  // ===== Intro (시안 3: 초심플 빠른 시작) =====
+  function paintIntroSummary() {
+    const el = document.getElementById('introStartSub');
+    if (!el) return;
+    // 세트당 구성(동작 6개 + 동작 간 휴식 5회 + 세트 간 휴식 1회) 기준 표기
+    const perSet = workSec * EXERCISES.length + restSec * (EXERCISES.length - 1) + setRestSec;
+    const secs = perSet * totalSets;
+    const m = Math.floor(secs / 60);
+    const s = secs % 60;
+    el.textContent = `${totalSets}세트 · ${m}분 ${s}초 바로 실행`;
+  }
+  function syncIntroBarSpace() {
+    const bar = document.getElementById('coupangBar');
+    if (!bar) return;
+    const h = Math.ceil(bar.getBoundingClientRect().height || 0);
+    if (h > 0) document.documentElement.style.setProperty('--kb-bar-h', h + 'px');
+  }
+  window.addEventListener('resize', syncIntroBarSpace);
+  if (window.ResizeObserver) {
+    try { new ResizeObserver(syncIntroBarSpace).observe(document.getElementById('coupangBar')); } catch (e) {}
+  }
+  function hideIntro() {
+    document.body.classList.remove('intro-open');
+  }
+  function openIntro() {
+    if (running) pauseWorkout();
+    document.body.classList.add('intro-open');
+    const iv = document.getElementById('introView');
+    if (iv) iv.scrollTop = 0;
+    syncIntroBarSpace();
+    window.scrollTo(0, 0);
+  }
+  function closeIntro(tab) {
+    hideIntro();
+    if (tab) activateTab(tab, { scroll: true, source: 'intro' });
+  }
+  document.getElementById('introStartBtn').addEventListener('click', () => {
+    hideIntro();
+    activateTab('workout', { source: 'intro' });
+    // 항상 처음(5초 준비)부터 즉시 시작
+    pauseWorkout();
+    finished = false;
+    segIdx = 0;
+    segRemain = timeline[0].dur;
+    lastBeepSec = -1;
+    renderWorkout();
+    startWorkout();
+  });
+  document.getElementById('introScheduleBtn').addEventListener('click', () => closeIntro('record'));
+  document.getElementById('introWeightBtn').addEventListener('click', () => closeIntro('weight'));
+  document.getElementById('introPoseBtn').addEventListener('click', () => closeIntro('pose'));
+  document.getElementById('introMenuBtn').addEventListener('click', openDrawer);
+  document.getElementById('homeBtn').addEventListener('click', openIntro);
+  document.getElementById('drawerHomeBtn').addEventListener('click', () => {
+    closeDrawer();
+    closeSheet();
+    openIntro();
+  });
+
   // Init
   buildTimeline();
   segRemain = timeline[0].dur;
@@ -2965,7 +3354,11 @@ body.no-scroll { overflow: hidden; }
   renderWeightCalc();
   renderPose();
   renderCalendar();
-  applyTabFromUrl();
+  paintIntroSummary();
+  syncIntroBarSpace();
+  // 딥링크(?tab=weight, #weight, ?tab=guide, ?tab=log 등)면 인트로를 건너뛰고 해당 탭 직행
+  if (applyTabFromUrl()) hideIntro();
+  else openIntro();
 })();
 </script>
 </body>
